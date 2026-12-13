@@ -65,6 +65,7 @@
   let infoBanner = $state(false);
   let disableStrips = $state(false);
 
+  let manual = $state(true);
   let popup: Popup;
 
   let customTabs = new SvelteMap<string, { alignment: 'start' | 'end' }>();
@@ -315,9 +316,14 @@
             <button onclick={(ev) => popup.open(ev.currentTarget.getBoundingClientRect())}>
               popup
             </button>
-            <Popup bind:this={popup}>
+            <label>
+              <input type='checkbox' class="button" bind:checked={manual}>
+              manual
+            </label>
+            <Popup bind:this={popup} {manual}>
               <h5>Popup content</h5>
               <button>content</button>
+              <button onclick={() => popup.close()}>close</button>
             </Popup>
 
             <button onclick={(e) => showConfirmationPopup(e.currentTarget, 'prompt string')}>

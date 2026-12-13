@@ -2,6 +2,7 @@
   export function showConfirmationPopup(element: Element, buttonText: string, opts?: {
     text?: string,
     type?: 'error' | 'info'
+    position?: TooltipPosition,
   }) {
     return new Promise<boolean>((resolve) => {
       const component = mount(ConfirmationPopup, {
@@ -9,6 +10,7 @@
           element, buttonText,
           text: opts?.text,
           type: opts?.type ?? 'info',
+          position: opts?.position,
           onSubmit: async (x: boolean) => {
             await unmount(component);
             resolve(x);

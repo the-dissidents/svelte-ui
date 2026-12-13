@@ -12,6 +12,7 @@ export type TooltipPosition = 'top' | 'bottom' | 'left' | 'right';
 
 interface Props extends HTMLAttributes<HTMLSpanElement> {
   kind?: 'panel' | 'tooltip';
+  manual?: boolean,
   offset?: number,
   maxWidth?: string;
   position?: TooltipPosition;
@@ -20,7 +21,7 @@ interface Props extends HTMLAttributes<HTMLSpanElement> {
 }
 
 let {
-  position = 'top', kind = 'panel', maxWidth = '200px',
+  position = 'top', kind = 'panel', maxWidth = '200px', manual,
   offset = 5, onclose, children, class: class_, ...rest
 }: Props = $props();
 
@@ -233,9 +234,13 @@ export function openState() {
   }
 </style>
 
-<span popover="auto" bind:this={tooltip}
+<span popover={
+      manual ? 'manual'
+    : kind == 'tooltip' ? 'hint' : 'auto'
+  }
+  bind:this={tooltip}
   style="max-width: {maxWidth};"
-  role="tooltip"
+  role={kind == 'tooltip' ? 'tooltip' : 'toolbar'}
   id={`${id}-tooltip`}
   class={[`popup ${kind} ${transformClass}`, class_]}
   ontoggle={(e) => {
